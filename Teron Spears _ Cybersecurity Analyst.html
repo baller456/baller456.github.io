@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teron Spears | Cybersecurity Analyst</title>
+<meta name="claude:search" content="Personal portfolio and resume site for Teron Spears, an entry-level cybersecurity analyst and Rutgers student. Visitors browse his incident investigation, home lab, and HIPAA automation work, and can contact him. Clean light and dark design with a case-file style hero. Similar to a developer or security résumé portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5;--surface:#ffffff;--ink:#16202c;--muted:#566474;--line:#d3dae3;
+  --signal:#1c4fd8;--signal-ink:#ffffff;--flag:#b45309;--flag-bg:#fdf1dc;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1620;--surface:#18222f;--ink:#e8edf3;--muted:#9aa8b8;--line:#2b394a;
+  --signal:#7da2ff;--signal-ink:#0f1620;--flag:#f2b45a;--flag-bg:#2e2412;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1620;--surface:#18222f;--ink:#e8edf3;--muted:#9aa8b8;--line:#2b394a;
+  --signal:#7da2ff;--signal-ink:#0f1620;--flag:#f2b45a;--flag-bg:#2e2412;color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.1;margin:0}
+a{color:var(--signal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;height:56px}
+nav b{font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+nav div{display:flex;gap:18px;font-size:15px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.02em;max-width:15ch}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:56ch;margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--signal)}
+.btn.main{background:var(--signal);color:var(--signal-ink)}
+.btn.alt{color:var(--signal)}
+.case{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 20px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
+.case-head strong{color:var(--ink)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:14px 10px;background:none;border:0;border-bottom:3px solid transparent;font:600 16px "Public Sans",sans-serif;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--signal)}
+.panel{padding:24px 20px 26px}
+.panel[hidden]{display:none}
+.panel h3{font-size:24px;margin-bottom:8px}
+.panel p{margin:0 0 14px;max-width:64ch}
+.flag{display:inline-block;background:var(--flag-bg);color:var(--flag);padding:4px 10px;border-radius:6px;font-size:14px;font-weight:600}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.proof div{padding:22px;border-right:1px solid var(--line)}
+.proof div:last-child{border-right:0}
+.proof b{display:block;font:800 34px "Bricolage Grotesque",sans-serif}
+.proof span{color:var(--muted);font-size:15px}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px}
+.feature h3{font-size:30px;margin-bottom:12px}
+.bars{display:grid;gap:14px}
+.bar{height:44px;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px}
+.bar.old{background:var(--line);width:100%}
+.bar.new{background:var(--signal);color:var(--signal-ink);width:max(118px,3%)}
+.bars small{color:var(--muted)}
+.job{display:grid;grid-template-columns:200px 1fr;gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job .when{color:var(--muted);font-size:15px}
+.job h3{font-size:22px}
+.job .role{color:var(--muted);margin:2px 0 10px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px;max-width:68ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font-size:22px;margin-bottom:6px}
+.card .when{color:var(--muted);font-size:15px;margin-bottom:12px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.skills h3{font-size:18px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--surface);padding:4px 12px;border-radius:999px;font-size:15px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.contact{text-align:left}
+.contact h2{font-size:clamp(32px,5vw,52px);max-width:16ch}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+:root{--teal:#0f8a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--teal:#4fd1b8}}
+:root[data-theme="dark"]{--teal:#4fd1b8}
+.hero{background-color:#0c1b3d;background-image:linear-gradient(rgba(143,176,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,176,255,.08) 1px,transparent 1px);background-size:40px 40px;color:#fff;padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(38px,5.4vw,64px)}
+.hero p.lead{color:#b8c6e0}
+.hero-art{width:100%;height:auto}
+.flow{stroke-dasharray:6 6;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.hero .btn.main,#contact .btn.main{background:#ffb020;border-color:#ffb020;color:#1a1200}
+.hero .btn.alt,#contact .btn.alt{color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .case{box-shadow:0 24px 60px rgba(0,0,0,.4);border-color:transparent}
+.proof{overflow:hidden}
+.proof div{border-top:5px solid var(--signal)}
+.proof b{font-size:38px;color:var(--signal)}
+.proof div:nth-child(2){border-top-color:var(--flag)}.proof div:nth-child(2) b{color:var(--flag)}
+.proof div:nth-child(3){border-top-color:var(--teal)}.proof div:nth-child(3) b{color:var(--teal)}
+section>.wrap>h2::before{content:"";display:block;width:44px;height:6px;border-radius:3px;background:var(--signal);margin-bottom:16px}
+.cards .card,.edu .card{border-top:5px solid var(--signal)}
+.cards .card:nth-child(2),.edu .card:nth-child(2){border-top-color:var(--teal)}
+.edu .card:nth-child(3){border-top-color:var(--flag)}
+.feature{background:#0c1b3d;color:#fff;border-color:#0c1b3d;--muted:#b8c6e0;--signal:#8fb0ff}
+.feature a{color:#bcd0ff}
+.feature .bar.old{background:rgba(255,255,255,.16);color:#fff}
+.feature .bar.new{background:#ffb020;color:#1a1200}
+.skills>div:nth-child(1) .chips span{border-color:var(--signal)}
+.skills>div:nth-child(2) .chips span{border-color:var(--teal)}
+.skills>div:nth-child(3) .chips span{border-color:var(--flag)}
+.skills>div:nth-child(4) .chips span{border-color:var(--signal)}
+#contact{background:#0c1b3d;color:#fff;border-top:0;--muted:#b8c6e0;--signal:#8fb0ff;padding:88px 0}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:440px}}
+@media (max-width:760px){
+  .feature{grid-template-columns:1fr;padding:22px}
+  .job{grid-template-columns:1fr}
+  .proof div{border-right:0;border-bottom:1px solid var(--line)}
+  .proof div:last-child{border-bottom:0}
+  .hero{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Teron Spears</b><div><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero"><div class="wrap"><div class="hero-grid"><div class="hero-text">
+  <h1>I trace how attackers get in, then close the door.</h1>
+  <p class="lead">Cybersecurity analyst in training at Rutgers with a CompTIA Security+ certification. I investigate incidents, break into practice machines to learn how defenders miss things, and automate the compliance work nobody wants to do by hand.</p>
+  <div class="btns"><a class="btn main" href="#contact">Get in touch</a><a class="btn alt" href="https://github.com/baller456">See my GitHub</a></div></div><svg class="hero-art" viewBox="0 0 420 340" role="img" aria-label="Diagram: an attacker scans the network, the firewall blocks the attack, and the server activity is logged in a SIEM for review" font-family="Public Sans,sans-serif"><g fill="none" stroke-width="3" stroke-linecap="round"><path class="flow" d="M82 82 L160 134" stroke="#ffb020"/><path class="flow" d="M213 150 L266 150" stroke="#ffb020"/><path d="M300 192 L300 246" stroke="#4fd1b8"/><path d="M270 270 L180 270" stroke="#4fd1b8" stroke-dasharray="2 8"/></g><circle cx="60" cy="66" r="28" fill="#3a2a0a" stroke="#ffb020" stroke-width="3"/><text x="60" y="75" text-anchor="middle" font-size="26" font-weight="700" fill="#ffb020">!</text><text x="60" y="116" text-anchor="middle" font-size="14" fill="#dbe6ff">Attacker</text><circle cx="185" cy="150" r="28" fill="#13295e" stroke="#8fb0ff" stroke-width="3"/><text x="185" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Nmap</text><text x="185" y="198" text-anchor="middle" font-size="14" fill="#dbe6ff">Recon scan</text><text x="240" y="138" text-anchor="middle" font-size="12" fill="#ffb020">blocked</text><path d="M300 116 l30 10 v22 c0 18-12 30-30 38 c-18-8-30-20-30-38 v-22z" fill="#1c4fd8" stroke="#8fb0ff" stroke-width="3"/><text x="300" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Rule</text><text x="300" y="104" text-anchor="middle" font-size="14" fill="#dbe6ff">Firewall</text><rect x="272" y="248" width="56" height="44" rx="8" fill="#0e3b3a" stroke="#4fd1b8" stroke-width="3"/><text x="300" y="275" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Linux</text><text x="300" y="318" text-anchor="middle" font-size="14" fill="#dbe6ff">Hardened server</text><circle cx="150" cy="270" r="28" fill="#13295e" stroke="#4fd1b8" stroke-width="3"/><text x="150" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">SIEM</text><text x="150" y="318" text-anchor="middle" font-size="14" fill="#dbe6ff">Logged and reviewed</text></svg></div>
+
+  <div class="case" aria-label="How I work">
+    <div class="case-head"><span><strong>Case file:</strong> a simulated incident, three steps</span><span>Open each step</span></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t0" aria-selected="true" aria-controls="p0">Detect</button>
+      <button role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">Investigate</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Harden</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+      <span class="flag">Alert raised</span>
+      <h3>Read the logs before the noise wins.</h3>
+      <p>I work through SIEM data in Splunk and packet captures in Wireshark to separate real attack paths from background traffic.</p>
+      <p>Practice behind it: 20+ TryHackMe challenges covering SIEM log analysis, network enumeration, and Linux privilege escalation.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+      <span class="flag">Root cause found</span>
+      <h3>Explain what happened to anyone who needs to know.</h3>
+      <p>On the IBM Cybersecurity Investigator simulation, I traced attack vectors with threat intelligence and root cause analysis, then wrote reports a technical lead and a non-technical stakeholder could both act on.</p>
+      <p>Practice behind it: 15+ Hack The Box machines compromised using Nmap scanning and Windows / Active Directory privilege escalation.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <span class="flag">Fix verified</span>
+      <h3>Turn the finding into a control.</h3>
+      <p>Recommended remediation follows the NIST incident response framework. In my own lab I configure firewall rules, segment networks, lock down SSH, and harden Ubuntu Server.</p>
+      <p>Practice behind it: a VirtualBox lab running Windows, Ubuntu, and Kali, used to attack and defend the same systems.</p>
+    </div>
+  </div>
+</div></header>
+
+<section style="border-top:0;padding-top:0"><div class="wrap">
+  <div class="proof">
+    <div><b>Security+</b><span>CompTIA certified</span></div>
+    <div><b>3.68</b><span>GPA, A.A.S. in Cybersecurity</span></div>
+    <div><b>35+</b><span>TryHackMe and Hack The Box challenges</span></div>
+    <div><b>4 h to 5 min</b><span>HIPAA risk assessment time</span></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Things I built, with the result up front.</p>
+  <div class="feature">
+    <div>
+      <h3>HIPAA Compliance Automation Suite</h3>
+      <p class="when" style="color:var(--muted);margin:0 0 12px">Python | Dec 2025 to Jan 2026</p>
+      <p>A risk assessment tool that replaces repeated manual checklist reviews. It maps HIPAA Security Rule requirements to NIST 800-53 controls and reached 98.5% risk detection accuracy across access control, audit, integrity, and transmission security.</p>
+      <p><a href="https://github.com/baller456/hippa-project">View the code on GitHub</a></p>
+    </div>
+    <div class="bars" role="img" aria-label="Manual review takes 4 hours; the tool takes under 5 minutes">
+      <div><small>Manual checklist review</small><div class="bar old">4 hours</div></div>
+      <div><small>With HCAS</small><div class="bar new">&lt; 5 min</div></div>
+    </div>
+  </div>
+  <div class="cards" style="margin-top:20px">
+    <div class="card">
+      <h3>Blue Team in Action</h3>
+      <div class="when">Live Red vs. Blue demo | Oct to Nov 2025</div>
+      <p>Built an isolated Ubuntu Server and Kali Linux environment in VirtualBox, then defended it with real-time monitoring and detection.</p>
+      <p>Hardened the server with firewall policies, SSH security measures, and system updates.</p>
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7390963691158126592/">Watch the demo on LinkedIn</a>
+    </div>
+    <div class="card">
+      <h3>Home Lab and CTF Practice</h3>
+      <div class="when">Hack The Box, TryHackMe | Jan 2024 to present</div>
+      <p>A virtual lab for practicing network segmentation, firewall rules, and system hardening, plus steady CTF work to keep attacker techniques fresh.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">Security practice and real operations work.</p>
+  <div class="job">
+    <div class="when">Dec 2025<br>Remote</div>
+    <div><h3>IBM (Forage)</h3><div class="role">Cybersecurity Investigator, virtual experience</div>
+      <ul><li>Investigated simulated incidents with threat intelligence and root cause analysis, documenting findings and remediation steps aligned with the NIST incident response framework.</li>
+      <li>Analyzed security event data to identify attack vectors and wrote structured reports for technical and non-technical readers.</li></ul></div>
+  </div>
+  <div class="job">
+    <div class="when">Jan 2024 to present<br>Remote</div>
+    <div><h3>Independent Security Researcher</h3><div class="role">Home lab, Hack The Box, TryHackMe</div>
+      <ul><li>Designed and deployed a virtualized lab with Windows, Ubuntu, and Kali to practice segmentation, firewall configuration, and hardening.</li>
+      <li>Completed 20+ TryHackMe challenges and compromised 15+ Hack The Box machines, applying Nmap, Wireshark, and Active Directory privilege escalation.</li></ul></div>
+  </div>
+  <div class="job">
+    <div class="when">Mar 2023 to present<br>Edison, NJ</div>
+    <div><h3>FedEx</h3><div class="role">Associate / Inventory Analyst</div>
+      <ul><li>Processed 1,000+ items per hour at 99% accuracy in a fast-paced logistics operation.</li>
+      <li>Worked with the Problem Solve team to resolve inbound discrepancies while holding 99% accuracy.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">What I use, grouped by the job it does.</p>
+  <div class="skills">
+    <div><h3>Defense and response</h3><div class="chips"><span>Vulnerability assessment</span><span>SIEM (Splunk)</span><span>Threat intelligence</span><span>Incident response (NIST)</span><span>Network segmentation</span><span>Firewall configuration</span><span>System hardening</span><span>HIPAA</span><span>NIST 800-53</span></div></div>
+    <div><h3>Networking and systems</h3><div class="chips"><span>TCP/IP</span><span>Wireshark</span><span>Windows Firewall</span><span>VirtualBox</span><span>Hyper-V</span><span>Systems administration</span></div></div>
+    <div><h3>Operating systems</h3><div class="chips"><span>Windows administration</span><span>Ubuntu</span><span>Red Hat</span><span>Kali</span></div></div>
+    <div><h3>Code and scripting</h3><div class="chips"><span>Python</span><span>Bash</span><span>PowerShell</span><span>SQL</span><span>JavaScript</span><span>HTML</span><span>JSON</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Education and certifications</h2>
+  <p class="sub" style="margin-bottom:24px">&nbsp;</p>
+  <div class="edu">
+    <div class="card"><h3>Rutgers University</h3><div class="when">New Brunswick, NJ | Expected August 2028</div><p>B.A., Information Technology and Informatics. Coursework: IT Fundamentals, Intro to Critical Intelligence, Social Informatics, Object-Oriented Programming.</p></div>
+    <div class="card"><h3>Middlesex College</h3><div class="when">Edison, NJ | May 2025</div><p>A.A.S., Cybersecurity. GPA 3.68.</p></div>
+    <div class="card"><h3>Certifications</h3><div class="chips" style="margin-top:6px"><span>CompTIA Security+</span><span>Cisco Networking Academy</span><span>Mastercard Cybersecurity (Forage)</span><span>Datacom Cybersecurity (Forage)</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Looking for an entry-level security role? Let's talk.</h2>
+  <p class="sub" style="margin-top:14px">Based in Edison, NJ. Open to SOC analyst, security analyst, and IT security internships and roles.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:ts1553@scarletmail.rutgers.edu">Email me</a>
+    <a class="btn alt" href="http://www.linkedin.com/in/teron-spears-681752329">LinkedIn</a>
+    <a class="btn alt" href="https://github.com/baller456">GitHub</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Teron Spears | Edison, NJ</div></footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(i){
+    tabs.forEach(function(t,j){
+      var on=i===j;
+      t.setAttribute('aria-selected',on);
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    tabs[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(i)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight')pick((i+1)%tabs.length);
+      if(e.key==='ArrowLeft')pick((i+tabs.length-1)%tabs.length);
+    });
+  });
+})();
+</script>
+</body>
+</html>
